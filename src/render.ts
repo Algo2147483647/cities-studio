@@ -12,6 +12,7 @@ const LAYER_COLORS = [
 ];
 const DEFAULT_LANE_WIDTH = 3.65;
 const PORTAL_SHOULDER_WIDTH = 2.5;
+const ROAD_BASE_LIFT = 0;
 
 export class HighwayRenderer {
   host: HTMLElement;
@@ -82,18 +83,6 @@ export class HighwayRenderer {
   }
 
   addGround() {
-    const plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(8000, 8000, 40, 40),
-      new THREE.MeshStandardMaterial({
-        color: 0x18201d,
-        roughness: 0.95,
-        metalness: 0.02
-      })
-    );
-    plane.rotation.x = -Math.PI / 2;
-    plane.receiveShadow = true;
-    this.scene.add(plane);
-
     const grid = new THREE.GridHelper(8000, 80, 0x385047, 0x25332f);
     grid.position.y = 0.04;
     this.scene.add(grid);
@@ -150,7 +139,7 @@ export class HighwayRenderer {
       color: 0x596266,
       roughness: 0.7,
       metalness: 0.05
-    }), 0.42);
+    }), 0.42 + ROAD_BASE_LIFT);
     mesh.position.y += 0.08;
     mesh.receiveShadow = true;
     this.groups.roads.add(mesh);
@@ -163,7 +152,7 @@ export class HighwayRenderer {
       metalness: 0.02
     });
     const width = surface.width;
-    const mesh = makeRibbon(surface.samples, width, material, 0.5);
+    const mesh = makeRibbon(surface.samples, width, material, 0.5 + ROAD_BASE_LIFT);
     mesh.position.y += 0.18;
     mesh.receiveShadow = true;
     mesh.userData = { kind: "road-surface", surface };
@@ -187,7 +176,7 @@ export class HighwayRenderer {
       emissive: 0x000000,
       emissiveIntensity: 0
     });
-    const mesh = makeRibbon(connector.horizontalAlignment.samples, width, material, 0.58);
+    const mesh = makeRibbon(connector.horizontalAlignment.samples, width, material, 0.58 + ROAD_BASE_LIFT);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.userData = { kind: "connector", connector };
